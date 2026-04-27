@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Avaliação de Projeto - SENAI</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .score {
+            font-weight: bold;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px;
+            width: 100%;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .report {
+            margin-top: 30px;
+            background: #eef;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Avaliação de Projeto</h1>
+
+        <label>Nome do Grupo:</label>
+        <input type="text" id="grupo" style="width:100%; padding:8px; margin-bottom:15px">
+
+        <div id="form"></div>
+
+        <button onclick="gerarRelatorio()">Gerar Relatório</button>
+
+        <div class="report" id="relatorio"></div>
+    </div>
+
+    <script>
+
+        const criterios = [
+            {
+                categoria: "Requisitos", itens: [
+                    "Cadastro de usuário",
+                    "Autenticação",
+                    "Registro de consumo",
+                    "Validação de dados",
+                    "Associação usuário-consumo",
+                    "Metas de consumo",
+                    "Cálculo de metas",
+                    "Comparação de períodos",
+                    "Gráficos",
+                    "Persistência de dados",
+                    "Banco estruturado",
+                    "Backend/API",
+                    "Interface funcional",
+                    "Responsividade",
+                    "Dicas sustentáveis"
+                ]
+            },
+            {
+                categoria: "Competências", itens: [
+                    "Lógica de programação",
+                    "Desenvolvimento de aplicações",
+                    "Banco de dados",
+                    "Integração sistemas",
+                    "Regras de negócio",
+                    "Resolução de problemas",
+                    "Organização do código",
+                    "Interface com usuário",
+                    "Análise de dados",
+                    "Sustentabilidade aplicada",
+                    "Trabalho em equipe",
+                    "Autonomia técnica"
+                ]
+            },
+            {
+                categoria: "Entrega", itens: [
+                    "Sistema funcional",
+                    "Documentação técnica",
+                    "Modelagem de dados",
+                    "Protótipo",
+                    "Apresentação",
+                    "Demonstração",
+                    "Clareza técnica",
+                    "Coerência com proposta"
+                ]
+            }
+        ];
+
+        function renderForm() {
+            const form = document.getElementById("form");
+
+            criterios.forEach((sec, i) => {
+                let html = `<div class="section"><h3>${sec.categoria}</h3>`;
+
+                sec.itens.forEach((item, j) => {
+                    html += `
+        <div class="item">
+          <span>${item}</span>
+          <select id="c-${i}-${j}">
+            <option value="0">0</option>
+            <option value="1">1</option>
+          </select>
+        </div>
+      `;
+                });
+
+                html += `</div>`;
+                form.innerHTML += html;
+            });
+        }
+
+        function gerarRelatorio() {
+            let total = 0;
+            let max = 0;
+
+            criterios.forEach((sec, i) => {
+                sec.itens.forEach((item, j) => {
+                    const val = parseInt(document.getElementById(`c-${i}-${j}`).value);
+                    total += val;
+                    max++;
+                });
+            });
+
+            let nota = 0;
+
+            if (total >= 30) nota = 10;
+            else if (total >= 25) nota = 9;
+            else if (total >= 20) nota = 7;
+            else if (total >= 15) nota = 6;
+            else nota = 4;
+
+            const grupo = document.getElementById("grupo").value;
+
+            const relatorio = `
+    <h2>Relatório de Avaliação</h2>
+    <p><strong>Grupo:</strong> ${grupo}</p>
+    <p><strong>Pontuação:</strong> ${total} / ${max}</p>
+    <p><strong>Nota Final:</strong> ${nota}</p>
+    <hr>
+    <p><strong>Desempenho:</strong> ${nota >= 9 ? "Excelente"
+                    : nota >= 7 ? "Bom"
+                        : nota >= 6 ? "Regular"
+                            : "Insuficiente"
+                }</p>
+  `;
+
+            const div = document.getElementById("relatorio");
+            div.innerHTML = relatorio;
+            div.style.display = "block";
+        }
+
+        renderForm();
+
+    </script>
+
+</body>
+
+</html>
