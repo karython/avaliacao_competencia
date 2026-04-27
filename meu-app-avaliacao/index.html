@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal de Avaliação SENAI</title>
+
+  <!-- Importação de Fontes Modernas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Ajustes Globais para combinar com o CSS que enviou */
+    :root {
+      --accent: #2563eb;
+      --accent-bg: #eff6ff;
+      --accent-border: #bfdbfe;
+      --border: #e2e8f0;
+      --text-h: #0f172a;
+      --social-bg: #f1f5f9;
+      --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8fafc;
+    }
+
+    /* Classes utilitárias personalizadas baseadas no seu pedido */
+    .custom-counter {
+      font-size: 16px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      color: var(--accent);
+      background: var(--accent-bg);
+      border: 2px solid transparent;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .custom-counter:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-1px);
+    }
+
+    /* Estilo de Impressão */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+
+      body {
+        background: white;
+      }
+
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #eee !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- O React irá renderizar a aplicação dentro desta div -->
+  <div id="root"></div>
+
+  <!-- Script principal (no ambiente real, este seria o seu App.jsx compilado) -->
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>
